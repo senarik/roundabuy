@@ -18,7 +18,7 @@ h1{font-size:32px;font-weight:800;line-height:1.05;letter-spacing:-.035em;margin
 p{margin:0;color:var(--soft);text-wrap:pretty}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.link{min-height:44px;font-weight:700;color:var(--blue)}
+.shutbar{background:light-dark(#fff1dc,#3a2a14);border-radius:20px;padding:15px 16px;margin:12px 0 14px}.shutbar[hidden]{display:none}.shutbar b{font-size:17px;letter-spacing:-.01em}.shutbar p{margin:3px 0 0;font-size:15px;color:var(--ink)}.shutbar div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.shutbar div button{min-height:44px;padding:0 16px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}.shutbar div .alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px light-dark(#d9b98a,#7a5c30)}.shutbar.set{display:flex;justify-content:space-between;align-items:center;background:var(--tint);padding:4px 16px}.shutbar.set[hidden]{display:none}.shutbar.set b{font-size:inherit}.it.shut strong,.it.shut .add{opacity:.45}.two2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px}#onlist{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 0;font-weight:600;color:var(--soft)}#onlist[hidden]{display:none}.link{min-height:44px;font-weight:700;color:var(--blue)}
 .go{width:100%;min-height:56px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-top:10px;transition:transform .15s}.go:active{transform:scale(.98)}.go.blue{background:var(--blue);color:#fff}.go.alt{background:var(--tile);color:var(--ink)}.go:disabled{opacity:.55}
 @keyframes up{from{opacity:0;transform:translateY(16px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -83,7 +83,7 @@ dialog h2{margin:0 0 6px;font-size:27px;line-height:1.1}dialog p{margin-bottom:1
 .ends{display:flex;gap:8px;margin:12px 0}.ends button{flex:1;text-align:left;background:var(--tile);border-radius:16px;padding:9px 14px;min-height:58px;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.ends small{display:block;font-weight:500;font-size:13px;color:var(--soft)}.ends [aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--blue)}
 .bar{padding:9px 0;font-weight:600}.bar div{display:flex;justify-content:space-between;gap:10px}.bar div span+span{white-space:nowrap}.bar i{display:block;height:10px;border-radius:5px;margin-top:6px;background:var(--c,var(--blue));opacity:.4}.bar.best i{opacity:1}
 #hi{font-size:25px;margin:4px 2px 12px}.when{display:inline-flex;flex-direction:row-reverse;align-items:center;gap:7px;font-size:15px;margin-top:6px}.when svg{width:19px;height:19px}
-.hrs{font-size:14px;font-weight:600;color:var(--ink);padding:1px 0 5px}.hrs.warn,.hrs a{color:light-dark(#a34700,#ffb066)}.skip{min-height:44px;font-size:14px;font-weight:600;color:var(--soft)}
+.hrs{font-size:14px;font-weight:600;color:var(--ink);padding:1px 0 5px}.hrs.warn,.hrs a{color:light-dark(#a34700,#ffb066)}.call{margin:6px 0 4px;padding:11px 14px;border-radius:14px;background:light-dark(#fff1dc,#3a2a14);font-size:14px;color:var(--ink)}.call a{font-weight:700;color:light-dark(#a34700,#ffb066)}.nope{padding:10px 0 10px 38px;margin:0}.nope span{color:var(--soft);text-decoration:line-through}.nope small{display:block;color:var(--soft);font-size:14px}.skip.nh{display:block;color:var(--blue)}.stop header small{flex:none}.skip{min-height:44px;font-size:14px;font-weight:600;color:var(--soft)}
 .cheer{text-align:center;padding:14px 0 10px}.cheer b{display:block;font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1.1;color:light-dark(#0b7a4b,#4fd494);animation:up .5s}
 #sbig{font-size:68px;font-weight:800;letter-spacing:-.06em;line-height:1;margin:10px 0 8px;color:light-dark(#0b7a4b,#4fd494);font-variant-numeric:tabular-nums}.up{color:light-dark(#0b7a4b,#4fd494)}.x2{width:44px;height:44px;display:grid;place-items:center;color:var(--soft);margin-right:-12px}.x2 svg{width:18px;height:18px}
 
@@ -125,9 +125,11 @@ dialog h2{margin:0 0 6px;font-size:27px;line-height:1.1}dialog p{margin-bottom:1
 <section id="v-list">
   <div class="top"><span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Roundabuy</span></div>
   <button class="trip2" data-place="from"><span class="rail"><i></i></span><span><b id="fr"></b><b id="tos"></b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="shutbar" hidden></div>
   <h1 id="hi" hidden></h1>
   <label class="find"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="q" type="search" placeholder="Search anything" autocomplete="off" aria-label="Search groceries and errands"></label>
   <div id="errs"></div>
+  <div id="onlist" hidden><span id="onn"></span><button class="link" data-clear>Clear all</button></div>
   <div id="low" hidden></div>
   <div id="groups"></div>
   <div id="shop"></div>
@@ -171,9 +173,9 @@ dialog h2{margin:0 0 6px;font-size:27px;line-height:1.1}dialog p{margin-bottom:1
     <div class="opts" id="opts" role="group" aria-label="What matters most"></div>
     <div id="stops"></div>
     <button class="nudge" id="nudge"><span></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    <button class="link" id="cmp">Compare stores</button>
+    <div class="two2"><button class="link" id="cmp">Compare stores</button><button class="link" data-clear>Clear this trip</button></div>
     <div class="base"><button class="go blue" id="start"><svg class="i" viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z"/></svg>Start trip</button></div></div>
-  <div id="none" hidden><h1 id="nohead"></h1><p id="nowhy" style="margin-top:8px"></p><button class="go blue" id="fix" style="margin-top:20px"></button><button class="link" id="later" style="width:100%" hidden>Pick another time</button></div></div>
+  <div id="none" hidden><h1 id="nohead"></h1><p id="nowhy" style="margin-top:8px"></p><button class="go blue" id="fix" style="margin-top:20px"></button><button class="link" id="later" style="width:100%" hidden>Pick another time</button><button class="link" data-clear id="clr0" style="width:100%">Clear this trip</button></div></div>
 </section>
 
 <section id="v-saved" hidden>
@@ -197,6 +199,7 @@ dialog h2{margin:0 0 6px;font-size:27px;line-height:1.1}dialog p{margin-bottom:1
   <label class="r">Minutes waiting for takeout<input class="num" id="wait" type="number" inputmode="numeric" min="1" max="90"></label>
   <h2>Stores</h2><div id="stores"></div>
   <div id="skiph"><h2>Places you skip</h2><div id="skips"></div></div>
+  <div id="outh"><h2>Bottles they didn't have</h2><div id="outs"></div></div>
   <button class="link" id="resetup" style="margin-top:14px">Go through setup again</button>
   <details><summary>Fix a price</summary><div id="plist"></div></details>
   <details><summary>Where the numbers come from</summary><ul class="notes">
@@ -206,6 +209,9 @@ dialog h2{margin:0 0 6px;font-size:27px;line-height:1.1}dialog p{margin-bottom:1
     <li>Wegmans and Costco prices are all estimates. They use Consumer Reports' comparison of each chain with Walmart. Wegmans opened in Lake Grove, and its spot on the map is close but not exact.</li>
     <li>Costco and BJ's need a membership and sell bigger packs. Roundabuy never sends you there for something under $2, like one lime or one can.</li>
     <li>For basics, prices marked ~ start from the government's average grocery prices for November 2026 (a Target price for mozzarella and Parmesan) and adjust for how expensive each store tends to be. In testing they missed by about 16% on average.</li>
+    <li>Shop checks opening hours before you add anything. If no store would be open in time, the item is dimmed, and tapping it offers a time that works. Some hours are cautious guesses, so a dimmed place could still be open.</li>
+    <li>We only know for sure what 5 of the 276 liquor stores carry, and only for 7 bottles. Everywhere else the trip says to call first. If a store didn't have your bottle, tap "They didn't have it" and Roundabuy won't send you there for it for 90 days. Buying one there marks it as confirmed on your phone.</li>
+    <li>Best mix picks a store that lists your bottle when it adds less than $3 and 10 minutes. The groceries added on December 25 were only confirmed at King Kullen, so another store may not carry one of them.</li>
     <li>Five liquor stores post bottle prices online: Long Island Wine &amp; Spirit, Wines on Main, Domaine Franey, Ban Sum and Top Shelf. Every other liquor store shows an estimate, the middle of those prices. The other bottles use typical 2026 prices, mostly from Oregon's state list, raised about 5% to match Long Island. Wines use typical online and sale prices. Store prices can easily be a quarter higher or lower.</li>
     <li>Walmart had no fresh meat or bananas in stock, so it's never picked for produce or meat.</li>
     <li>Takeout prices are national averages for one combo meal. Long Island can cost more.</li>
@@ -496,7 +502,7 @@ const SITES=[...DATA.S.map(s=>({c:s[0],n:ST[s[0]],ad:s[1],tn:s[2],0:s[3],1:s[4],
 const FOOD=DATA.F.map(f=>({f:f[0],n:EAT[f[0]][0],at:[f[1],f[2]],0:f[1],1:f[2],length:2}));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),usd=x=>"$"+x.toFixed(2);
 const TWN=n=>{const t=DATA.TW.find(t=>t[0]===n);return t&&{k:"town",n,at:[t[1],t[2]]}};
-const fresh=()=>({v:5,on:{},q:{},own:[],edit:{},got:{},look:"light",from:TWN("Centereach"),to:null,home:null,work:null,met:false,live:null,mode:1,stop:15,wait:8,mpg:28,gas:3.54,use:[1,1,1,1,0,1,1,0,1,0,1,0],kit:{},cui:-1,est:false,ppl:2,have:60,dish:0,food:false,eat:[],name:"",usual:null,avoid:{},trips:[],when:0,setup:false,etab:1,wk:{bud:40,n:5,no:[],love:[],keep:[]},nap:{},paid:{},errs:[],favs:{}});
+const fresh=()=>({v:5,on:{},q:{},own:[],edit:{},got:{},look:"light",from:TWN("Centereach"),to:null,home:null,work:null,met:false,live:null,mode:1,stop:15,wait:8,mpg:28,gas:3.54,use:[1,1,1,1,0,1,1,0,1,0,1,0],kit:{},cui:-1,out:{},has:{},est:false,ppl:2,have:60,dish:0,food:false,eat:[],name:"",usual:null,avoid:{},trips:[],when:0,setup:false,etab:1,wk:{bud:40,n:5,no:[],love:[],keep:[]},nap:{},paid:{},errs:[],favs:{}});
 let S=fresh(),last=null,view="list",timer,grp=-1,term="",kind=0,picked=null;
 const load=d=>{if(d&&d.use&&d.own){const t=d.town;S={...fresh(),...d};S.wk={...fresh().wk,...S.wk};if(d.v!==5){S.v=5;S.look="light";S.use=[...d.use.slice(0,7),0,1];S.from=TWN(t)||TWN("Centereach");S.to=S.home=S.work=S.live=null;S.met=false;delete S.town;delete S.at}while(S.use.length<12)S.use.push([0,1,0][S.use.length-9]??0)}};
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
@@ -510,7 +516,7 @@ const guess=(v,r=RANGE)=>({v,lo:v/r,hi:v*r,est:1});
 const middle=it=>{const A=it.p.flatMap((v,i)=>v?[Math.log(v)-EFF[i]]:[]);return Math.exp(A.reduce((a,b)=>a+b,0)/A.length)};
 function price(it,c,site){ // {v, lo, hi, est} per unit, or null
   if(c===9)return null;
-  const ed=S.edit[it.id+"_"+c];if(ed!==undefined)return ed===null?null:{v:ed};
+  const ed=it.l!=null&&site&&c===7&&gone(it,site)?null:S.edit[it.id+"_"+c];if(ed!==undefined)return ed===null?null:{v:ed};
   if(it.l!=null){if(c!==7)return null;const b=site&&BOTTLE[site.n]?.[it.l];return b?{v:b}:guess(MID[it.l],it.l<7?1.15:1.3)}
   if(c===7)return null;
   if(it.own)return c===it.own.s?{v:it.own.p}:guess(it.own.p*Math.exp(EFF[c]-EFF[it.own.s]));
@@ -567,14 +573,17 @@ function errSites(E,shops,d){
   return E.map(e=>{const A=spots(e).filter(s=>!d||usable(s,d)&&soon(s,d)),x=[...A].sort((a,b)=>extra(a)-extra(b)).slice(0,Math.ceil(room/2)),y=A.filter(s=>!x.includes(s)).sort((a,b)=>near(a)+extra(a)/2-near(b)-extra(b)/2);return[...x,...y.slice(0,room-x.length)]})}
 const errName=e=>e.p?.n||(e.pin?PLACE.find(s=>s.id===e.pin)?.n:e.b)||KIND[e.k].n;
 function drawErr(){$("errs").innerHTML=`<button class="plus" id="adderr">+ Add an errand</button>`+(S.errs.some(e=>e.k==="gs")?"":`<button class="plus" data-gasany>+ Gas</button>`)+S.errs.map(e=>`<span class="ec"><button data-erred="${e.id}">${esc(errName(e))}</button><button data-errx="${e.id}" aria-label="Remove ${esc(errName(e))}">${svg('<path d="M7 7l10 10M17 7L7 17"/>')}</button></span>`).join("")}
-function errSheet(){sheet(`<h2>What else is on your way?</h2><p>We'll fit it into the same trip.</p><div class="grid">${Object.entries(KIND).map(([k,v])=>`<button class="kd${k==="xx"?" wide":""}" data-errk="${k}"><b>${v.n}</b><small>${v.s}</small></button>`).join("")}</div>`)}
+function errSheet(){sheet(`<h2>What else is on your way?</h2><p>We'll fit it into the same trip.</p><div class="grid">${Object.entries(KIND).map(([k,v])=>`<button class="kd${k==="xx"?" wide":""}" data-errk="${k}"><b>${v.n}</b><small>${kindOpen(k)?v.s:later1()?"Closed then":"Closed now"}</small></button>`).join("")}</div>`)}
 let EK=null; // the errand being added or changed
 function errPick(k,id){
   if(k==="xx")return errFind(id);EK={k,id};const e=S.errs.find(x=>x.id==id),now=depart(),A=PLACE.filter(s=>s.k===k).map(s=>({s,m:extra(s)})).sort((a,b)=>a.m-b.m),B=[...new Set(A.map(x=>x.s.b).filter(Boolean))],big=B.filter(b=>A.filter(x=>x.s.b===b).length>1).slice(0,5),fav=S.favs[k]&&PLACE.find(s=>s.id===S.favs[k]);
   const row=s=>`<button class="place" data-errpin="${s.id}"><span><b>${esc(s.n)}</b><small>${esc(where(s))}. ${s.id===S.favs[k]?"Your usual":openLine(s,now)}</small></span><em>${nice(home(),s).replace(", ","<br>")}</em></button>`;
   sheet(`<h2>${KIND[k].n}</h2>${k==="rx"?"<p>For a prescription, pick the pharmacy that has it.</p>":k==="pk"?"<p>For a return, check which places your label or code works at.</p>":""}<button class="go blue" data-errany>${k==="gs"?"Any station on the way":"Whichever is on the way"}</button>${big.length>1&&k!=="lb"?`<div class="seg" style="margin:14px 0 4px">${big.map(b=>`<button data-errb="${esc(b)}" aria-pressed="${e?.b===b}">Any ${esc(b)}</button>`).join("")}</div>`:""}<h3 class="h3">Or pick one</h3>${fav?row(fav):""}${A.filter(x=>x.s!==fav).slice(0,8).map(x=>row(x.s)).join("")}<button class="link" data-errk="xx" style="width:100%">It's not listed</button>`)}
 function errFind(id){EK={k:"xx",id};sheet(`<h2>Somewhere else</h2><p>Type a place or an address in Suffolk.</p><form id="errf" class="find">${svg('<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>')}<input id="errq" placeholder="Like a bank, or 12 Main St Setauket" aria-label="Place or address" autocomplete="off" required><button class="link">Find</button></form><div id="errl"></div><p class="note" style="margin-top:14px">Your search goes to OpenStreetMap to find the spot.</p>`)}
-function setErr(o){const e={id:EK.id||"e"+Date.now().toString(36),k:EK.k,...o},i=S.errs.findIndex(x=>x.id==e.id);if(i>=0)S.errs[i]=e;else if(S.errs.length>=5){shut();return say("Five errands is the most for one trip")}else S.errs.push(e);if(o.pin)S.favs[e.k]=o.pin;tkey="";shut();draw();if(i<0&&view!=="trip")say(errName(e)+" added")}
+function setErr(o){
+  const e={id:EK.id||"e"+Date.now().toString(36),k:EK.k,...o},i=S.errs.findIndex(x=>x.id==e.id);if(i<0&&S.errs.length>=5){shut();return say("Five errands is the most for one trip")}
+  const free=S.live||errSites([e],[],depart())[0].length>0;shut();if(!tryAdd(errName(e),()=>{S.errs=i<0?[...S.errs,e]:S.errs.map((x,j)=>j===i?e:x);if(o.pin)S.favs={...S.favs,[e.k]:o.pin}},whyShut(free)))return;
+  tkey="";draw();if(i<0&&view!=="trip")say(errName(e)+" added")}
 function errClick(d,id){
   if(id==="adderr")errSheet();else if(d.errk)errPick(d.errk,d.errk==="xx"&&EK?EK.id:undefined);
   else if(d.erred){const e=S.errs.find(x=>x.id===d.erred);if(e)errPick(e.k,e.id)}
@@ -655,10 +664,74 @@ function gasClick(d,id){
   else if(d.gasany!==undefined){EK={k:"gs"};setErr({})}
   else return false;return true}
 
+/* which bottles a liquor store really has. known: its site lists it, or you bought it there. out: you told us they didn't have it. */
+const bkey=(it,s)=>sid(s)+"|"+it.id,known=(it,s)=>BOTTLE[s.n]?.[it.l]!=null||!!S.has[bkey(it,s)];
+// Forgotten after 90 days, since shelves change. During a trip, a missing bottle doesn't reshuffle the route you're driving.
+for(const k in S.out)if(!(Date.now()-S.out[k]<90*864e5))delete S.out[k];
+const gone=(it,s)=>{const k=bkey(it,s);return!!S.out[k]&&!S.live?.miss?.[k]};
+// Best mix goes to stores we know carry the bottles when that costs under $3 and 10 minutes more.
+const NEAR$=3,NEARM=10,closeTo=(a,b)=>cost(a)<=cost(b)+NEAR$&&a.mins<=b.mins+NEARM;
+const missedIn=(R,L)=>L.filter((it,x)=>it.l!=null&&S.out[bkey(it,R.sites[R.plan.where[x]])]);
+// the same finished trip without the bottles that weren't there
+function without(R,L,M){const k=L.map((it,x)=>x).filter(x=>!M.includes(L[x])),P=k.map(x=>R.P[x]),where=k.map(x=>R.plan.where[x]);return{...R,P,plan:{...R.plan,where,items:P.reduce((a,r,i)=>a+r[where[i]],0)}}}
+let LEFT=[];
+const maps1=s=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.n+", "+(s.ad?s.ad+", ":"")+s.tn+", NY")}`,and=A=>A.length<3?A.join(" or "):A.slice(0,-1).join(", ")+" or "+A.at(-1);
+function callNote(s,L){const U=L.filter(it=>!known(it,s)&&!S.out[bkey(it,s)]).map(it=>esc(short(it.id)));return U.length?`<p class="call"><b>Call first.</b> We haven't confirmed they carry ${U.length>3?"these":and(U)}. <a href="${maps1(s)}" target="_blank" rel="noopener">Find their number</a></p>`:""}
+function outClick(d){
+  if(d.nohave!==undefined){const s=SITES[d.nohave],L=RES.plan?theList().filter((it,x)=>it.l!=null&&RES.sites[RES.plan.where[x]]===s&&!S.out[bkey(it,s)]):[];if(L.length===1)markOut(L[0],s);else if(L.length)sheet(`<h2>What didn't they have?</h2><p>We won't send you to ${esc(s.n)} for it again.</p>${L.map(it=>`<button class="go alt" data-out1="${it.id}" data-at="${d.nohave}">${esc(it.n)}</button>`).join("")}<button class="link" data-shut style="width:100%">Cancel</button>`)}
+  else if(d.out1!==undefined){shut();markOut(BASE_(d.out1),SITES[d.at])}
+  else if(d.unout!==undefined){delete S.out[d.unout];tkey="";draw()}
+  else return false;return true}
+const BASE_=id=>items().find(i=>i.id==id);
+function markOut(it,s){const k=bkey(it,s),h=S.has[k],g=S.got[it.id];S.out[k]=Date.now();if(S.live)(S.live.miss??={})[k]=1;delete S.has[k];delete S.got[it.id];tkey="";draw();say(S.live?`${short(it.id)} stays on your list`:`OK, we'll get ${short(it.id)} somewhere else`,()=>{delete S.out[k];if(h)S.has[k]=h;if(g)S.got[it.id]=g;tkey="";draw()})}
+const drawOut=()=>{const A=Object.keys(S.out).map(k=>{const[,ad,tn,id]=k.split("|"),s=SITES.find(s=>s.c===7&&s.ad===ad&&s.tn===tn);return s&&BASE[id]?`<div class="r"><span>${esc(short(id))}<small>Not at ${esc(s.n)}, ${esc(tn)}</small></span><button class="link" data-unout="${esc(k)}">Undo</button></div>`:""}).join("");$("outs").innerHTML=A;$("outh").hidden=!A};
+
+/* say what's closed before the list is built, not after */
+const GROC={id:-1,l:null},BOTL={id:-1,l:-1};
+// can this be bought on a trip leaving at d? "ok", "shut" (open some other time) or "none" (no store you use sells it)
+function openCheck(d=depart()){
+  if(S.live)return()=>"ok";
+  const A=sitesFor([GROC],d),Z=sitesFor([GROC]),q=sitesFor([BOTL],d).length,out=new Set([...Object.keys(S.out),...Object.keys(S.has)].map(k=>k.split("|").pop())),sells=(it,s)=>price(it,s.c,s)!=null;
+  return it=>it.l!=null?(it.l<7||out.has(String(it.id))?sitesFor([it],d).length:q)?"ok":"shut":A.some(s=>sells(it,s))?"ok":Z.some(s=>sells(it,s))?"shut":"none"}
+const kindOpen=k=>k==="xx"||!!S.live||errSites([{k}],[],depart())[0].length>0;
+const later1=()=>S.when>Date.now()-6e5&&!S.live,atTime=d=>`${clock(mod(d))} ${dayName(d)}`;
+// first half hour in the next two days when each of these has an open store
+function nextOpen(L){for(let k=1;k<=100;k++){const d=new Date((Math.floor(Date.now()/18e5)+k)*18e5);if(d.getHours()<8||d.getHours()>20)continue;if(L.every(i=>{const A=sitesFor([i],d);return(i.l!=null?A.slice(0,1):A).some(s=>hoursOf(s,d).o-mod(d)-mins(home(),s)<=15)}))return d}return null}
+const lateFor=(L,E)=>nextTime(L,amt,E);
+function drawShut(plan){
+  const o=$("shutbar"),L=theList(),any=L.length||S.errs.length;let h="",p="",nx=null;
+  if(!S.live){
+    const g=!sitesFor([GROC],depart()).length,b=!sitesFor([BOTL],depart()).length,on=CH.some(c=>S.use[c]),then=later1()?"then":"now";
+    if(any&&!plan){if(planAll(1,null).plan){nx=lateFor(L,S.errs);h=`Your list won't work ${later1()?"at that time":"right now"}`;p=nx?`Something on it would be closed. Everything is open if you leave at ${atTime(nx)}.`:"Something on it would be closed."}}
+    else if(on&&g){nx=nextOpen(b?[GROC,BOTL]:[GROC]);h=`${b?"Stores":"Grocery stores"} are closed ${then}`;p=nx?`You can still build a list for ${atTime(nx)}.`:""}
+    else if(b){nx=nextOpen([BOTL]);h=`Liquor stores are closed ${then}`;p="Groceries still work."}
+  }
+  const w=later1();o.hidden=!h&&!w;o.className=h?"shutbar":"shutbar set";
+  o.innerHTML=h?`<b>${h}</b>${p?`<p>${p}</p>`:""}<div>${nx?`<button data-at="${+nx}">Plan for ${atTime(nx)}</button>`:""}<button class="alt" data-when>Pick a time</button></div>`:w?`<span>Planning for <b>${atTime(new Date(S.when))}</b></span><button class="link" data-when>Change</button>`:"";
+}
+// Adds something only if the trip still works. If not, puts it back and offers a time that does.
+let HOLD=null;
+function tryAdd(name,add,why){
+  const was=JSON.stringify([S.on,S.q,S.errs,S.favs]),back=x=>{[S.on,S.q,S.errs,S.favs]=JSON.parse(x)};add();
+  if(S.live||planAll(1).plan)return true;
+  const now=JSON.stringify([S.on,S.q,S.errs,S.favs]),can=planAll(1,null).plan,nx=can&&lateFor(theList(),S.errs);back(was);
+  HOLD=nx?{at:+nx,now,back}:null;tkey="";
+  if(!can){sheet(`<h2>None of your stores have this</h2><p>Every store that sells ${esc(name)} is turned off or skipped in Settings.</p><button class="go blue" data-go="more" data-shut2>Choose stores</button><button class="link" data-shut style="width:100%">Leave it out</button>`);return false}
+  sheet(`<h2>${why}</h2><p>${nx?`You can add this if you leave at ${atTime(nx)}${JSON.parse(was)[2].length||Object.keys(JSON.parse(was)[0]).length?", and so does the rest of your list":""}.`:"We couldn't find a time in the next two days when everything is open."}</p>${nx?`<button class="go blue" id="holdgo">Plan for ${atTime(nx)}</button>`:""}<button class="go alt" data-shut>Leave it out</button>`);return false}
+function openClick(d,id){
+  if(d.when!==undefined)whenSheet();
+  else if(id==="holdgo"&&HOLD){HOLD.back(HOLD.now);S.when=HOLD.at;HOLD=null;tkey="";shut();draw();say(`Added. Planning for ${atTime(new Date(S.when))}`)}
+  else return false;return true}
+const whyShut=(ok,late)=>ok?"That won't fit before closing":`Closed ${later1()?"at that time":"right now"}`;
+setInterval(()=>{if(!document.hidden&&view==="list"&&!S.live&&!$("sheet").open&&!$("hello").open)drawList()},6e4);
+const short2=it=>it.n.replace(/,.*/,"");
+
 function sitesFor(L,d){ // d is when you leave; without it, hours are ignored
   const by=SITES.filter(s=>!S.avoid[sid(s)]&&(!d||usable(s,d))).map(s=>({s,m:extra(s)})).sort((a,b)=>a.m-b.m),out=[];
   if(L.some(i=>i.l==null))for(const c of CH)if(S.use[c]){const f=by.find(x=>x.s.c===c);if(f)out.push(f.s)}
-  if(L.some(i=>i.l!=null)){const q=by.filter(x=>x.s.c===7);out.push(...q.slice(0,2).map(x=>x.s));const k=q.find(x=>BOTTLE[x.s.n]);if(k&&!out.includes(k.s))out.push(k.s)}
+  if(L.some(i=>i.l!=null)){const B=L.filter(i=>i.l!=null),q=by.filter(x=>x.s.c===7&&!B.some(i=>gone(i,x.s))),sure=q.map(x=>({s:x.s,n:B.filter(i=>known(i,x.s)).length})).filter(x=>x.n);
+    // the two nearest, the nearest that surely has one of them, and the nearest that surely has the most
+    for(const s of[...q.slice(0,2).map(x=>x.s),sure[0]?.s,sure.sort((a,b)=>b.n-a.n)[0]?.s])if(s&&!out.includes(s))out.push(s)}
   return out.filter(s=>soon(s,d));
 }
 const costs=(L,sites,need)=>L.map(i=>sites.map(s=>{const p=price(i,s.c,s);return p&&p.v*need(i)*tax(i)}));
@@ -666,7 +739,10 @@ function planFor(L,need,mode=S.mode,d=depart(),E=[]){
   let shops=sitesFor(L,d);while(shops.length+E.length>13){const far=shops.filter(s=>s.c!==7).sort((a,b)=>extra(b)-extra(a))[0];shops=shops.filter(s=>s!==far)}
   const groups=errSites(E,shops,d),sites=[...shops],nd=groups.map(g=>g.map(s=>{let i=sites.findIndex(x=>x.c===9&&x[0]===s[0]&&x[1]===s[1]);if(i<0)i=sites.push(s)-1;return i}));
   const P=costs(L,sites,need),win=d&&sites.map(s=>{const h=hoursOf(s,d);return[h.o,h.c]});
-  const R={sites,P,d,E,nd,wait:0,...((L.length||E.length)&&sites.length&&nd.every(g=>g.length)?solve(P,sites,home(),{...S,time:WEIGH[mode],start:d?mod(d):0,win,need:nd,each:sites.map(stayMin)},finish()):{plan:null,single:[]})};
+  const run=P=>solve(P,sites,home(),{...S,time:WEIGH[mode],start:d?mod(d):0,win,need:nd,each:sites.map(stayMin)},finish()),R={sites,P,d,E,nd,wait:0,...((L.length||E.length)&&sites.length&&nd.every(g=>g.length)?run(P):{plan:null,single:[]})};
+  if(mode===1&&R.plan&&L.some((i,x)=>i.l!=null&&!known(i,sites[R.plan.where[x]]))){
+    const Q=P.map((r,x)=>L[x].l!=null&&sites.some((s,j)=>r[j]!=null&&known(L[x],s))?r.map((v,j)=>known(L[x],sites[j])?v:null):r),k=run(Q).plan;
+    const n=p=>L.filter((i,x)=>i.l!=null&&known(i,sites[p.where[x]])).length;if(k&&n(k)>n(R.plan)&&closeTo(k,R.plan)){R.plan=k;R.sure=1}}
   if(R.plan&&win)R.wait=R.plan.route.reduce((a,j,i)=>a+Math.max(0,win[j][0]-R.plan.arr[i]),0);
   return R;
 }
@@ -680,6 +756,11 @@ const MODES=["Save money","Best mix","Save time"],WEIGH=[.01,15,1e6],cost=p=>p.i
 
 /* shop */
 let shopKey="";
+// start over: items, errands, check marks and the planned time. Home, stores and savings stay.
+function clearTrip(){
+  const was=JSON.stringify([S.on,S.q,S.got,S.errs,S.when]);if(S.live){S.live=null;track(false);TM.me=home();TM.pulse=false;TM.acc=0}
+  S.on={};S.q={};S.got={};S.errs=[];S.when=0;tkey="";view==="trip"?go("list"):draw();
+  say("Trip cleared",()=>{[S.on,S.q,S.got,S.errs,S.when]=JSON.parse(was);tkey="";draw()})}
 const dealLine=()=>{const L=priceCalls().filter(c=>!c.f&&c.off<=-.06).sort((a,b)=>a.off-b.off).slice(0,2).map(c=>c.it.n.replace(/,.*/,""));return L.length?`${L.map((x,i)=>i?x.toLowerCase():x).join(" and ")} ${L.length>1||/s$/.test(L[0])?"are":"is"} cheaper than usual`:"See what's high and low"};
 const card=i=>`<div class="it" id="tile-${i.id}"><button class="hit" data-t="${i.id}" id="t-${i.id}"><strong>${esc(i.n.replace(/,.*/,""))}</strong><small>${i.b==="lb"?"by the pound":i.b}</small></button><div class="add"></div></div>`;
 // screen order, and the four of each group that show before "See all"
@@ -696,12 +777,13 @@ function drawList(){
   if(key!==shopKey){shopKey=key;const add=`<button class="go alt" id="addbtn">Add something else</button>`,secs=grp<0?[]:[...CAT.G[grp][1].map((s,j)=>[s[0],I.filter(i=>i.s2===j)]),["Yours",I.filter(i=>i.s2===99)]].filter(s=>s[1].length);
     $("shop").innerHTML=home0?GROUPS.map((g,k)=>`<div class="shelf"><h2>${g==="Liquor"?"Liquor store":g}</h2><button data-grp="${k}" aria-label="See all ${g}">See all ${I.filter(i=>i.g===k).length}</button></div><div class="grid">${few(k).map(card).join("")}</div>${k===1?`<button class="promo" data-go="eat" data-etab="1"><span>Feed me for</span><b>$${S.wk.bud}</b><small>We pick the dinners, the stores and the route.</small></button>`:k===3?`<button class="nudge" data-go="eat" data-etab="2"><span><b>Cook with what you have</b>${MEAL.length} meals from your own kitchen</span>${CHEV}</button>`:k===5?`<button class="nudge" id="deals"><span><b>Buy now or wait?</b>${esc(dealLine())}</span>${CHEV}</button>`:""}`).join("")+`<div style="height:20px"></div>`+add
       :grp>=0?(secs.length>1?`<div class="seg subs">${secs.map((s,j)=>`<button data-sub="${j}">${s[0]}</button>`).join("")}</div>`:"")+secs.map((s,j)=>`<h3 class="sec" id="sec${j}">${s[0]}</h3><div class="grid">${s[1].map(card).join("")}</div>`).join("")+`<div style="height:16px"></div>`+add
-      :`${EKs.length?`<div class="grid">${EKs.map(k=>`<button class="kd" data-errk="${k}"><b>${KIND[k].n}</b><small>Add it to your trip</small></button>`).join("")}</div>`:""}<div class="grid">${I.map(card).join("")}</div>${I.length||EKs.length?"":`<p style="padding:10px 2px">No “${esc($("q").value.trim())}” yet. Add it with a price you know.</p>`}<div style="height:16px"></div>`+add}
-  for(const i of I){const t=$("tile-"+i.id);if(!t)continue;const on=!!S.on[i.id];t.classList.toggle("on",on);
-    $("t-"+i.id).setAttribute("aria-label",`${on?"One more":"Add"} ${i.n}`);
+      :`${EKs.length?`<div class="grid">${EKs.map(k=>`<button class="kd" data-errk="${k}"><b>${KIND[k].n}</b><small>${kindOpen(k)?"Add it to your trip":later1()?"Closed then":"Closed now"}</small></button>`).join("")}</div>`:""}<div class="grid">${I.map(card).join("")}</div>${I.length||EKs.length?"":`<p style="padding:10px 2px">No “${esc($("q").value.trim())}” yet. Add it with a price you know.</p>`}<div style="height:16px"></div>`+add}
+  const chk=openCheck(),shutW=later1()?"Closed then":"Closed now";
+  for(const i of I){const t=$("tile-"+i.id);if(!t)continue;const on=!!S.on[i.id],ok=chk(i);t.classList.toggle("on",on);t.classList.toggle("shut",ok!=="ok"&&!on);t.querySelector("small").textContent=ok==="ok"?i.b==="lb"?"by the pound":i.b:ok==="shut"?shutW:"Not at your stores";
+    $("t-"+i.id).setAttribute("aria-label",`${on?"One more":"Add"} ${i.n}${ok==="ok"?"":ok==="shut"?", "+shutW.toLowerCase():", not at your stores"}`);
     t.querySelector(".add").innerHTML=on?`<button data-less="${i.id}" id="m-${i.id}" aria-label="Less ${esc(i.n)}">−</button><b>${qty(i)}</b><span>+</span>`:"<span>+</span>"}
-  const L=theList(),m=L.length+S.errs.length;$("plan").hidden=!m;$("bag").textContent=m;
-  if(m){const r=planAll().plan;$("ctot").textContent=r?L.length?usd(cost(r)):Math.round(r.mins)+" min":""}
+  const L=theList(),m=L.length+S.errs.length;$("plan").hidden=$("onlist").hidden=!m;$("bag").textContent=m;$("onn").textContent=m+(m>1?" things":" thing")+" on this trip";
+  const r=m?planAll().plan:null;drawShut(r);if(m){$("ctot").textContent=r?L.length?usd(cost(r)):Math.round(r.mins)+" min":""}
 }
 function fly(){if(!calm.matches)$("bag").animate([{transform:"scale(1.4)"},{transform:"none"}],{duration:320,easing:"cubic-bezier(.2,.9,.25,1.4)"})}
 
@@ -726,7 +808,7 @@ function count(to){cancelAnimationFrame(mraf);if(calm.matches){money=to;$("money
   const f=n=>{const t=Math.min(1,Math.max(0,(n-s)/500)),e=1-(1-t)**3;money=a+(to-a)*e;$("money").textContent=usd(money);if(t<1)mraf=requestAnimationFrame(f)};mraf=requestAnimationFrame(f)}
 function drawTrip(){
   const L=theList(),E=S.errs,some=L.length||E.length,three=[0,1,2].map(m=>planAll(m));RES=three[S.mode];const plan=RES.plan,sites=RES.sites;
-  $("twhere").textContent=label(S.from)+(S.to?" to "+label(S.to):" and back");$("ok").hidden=!plan;$("none").hidden=!!plan;
+  $("twhere").textContent=label(S.from)+(S.to?" to "+label(S.to):" and back");$("ok").hidden=!plan;$("none").hidden=!!plan;$("clr0").hidden=!some;
   if(!plan){tkey="";ROUTE=[];TM.pins=[];TM.route=null;TM.end=S.to?.at;TM.me=home();TM.fit([home(),finish()]);const shutNow=some&&planAll(1,null).plan,nx=shutNow&&nextTime(L,amt,E),po=E.some(e=>e.k==="po")&&(!depart().getDay()||holiday(depart()));
     $("nohead").textContent=!some?"Your list is empty":shutNow&&po&&holiday(depart())!=="Christmas"&&!errHours({k:"po"},depart())?depart().getDay()?"The post office is closed today":"The post office is closed Sundays":shutNow?holiday(depart())==="Christmas"?"Stores are closed for Christmas":depart().getHours()<9?"It's too early for this trip":"It's too late for this trip":"No store you turned on has all of this";
     $("nowhy").textContent=nx?`Not every stop would be open in time. You can get everything if you leave at ${clock(mod(nx))} ${dayName(nx)}.`:"";
@@ -739,14 +821,14 @@ function drawTrip(){
   $("hol").hidden=!hol;$("hol").textContent=hol?`It's ${hol}, so stores may close early. Check before you go.`:"";
   const[A,,Z]=three.map(t=>t.plan),more=cost(plan)-cost(A),slow=Math.round(plan.mins)-Math.round(Z.mins),same=cost(Z)-cost(A)<.005;
   $("opts").innerHTML=three.map((t,m)=>`<button data-mode="${m}" id="op${m}" aria-pressed="${m===S.mode}"><small>${MODES[m]}</small><b>${usd(cost(t.plan))}</b><span>${Math.round(t.plan.mins)} min</span></button>`).join("");
-  const solo=!L.length&&ROUTE.reduce((t,s)=>t+mins(home(),s)+mins(s,home())+stayMin(s),0)-plan.mins;$("why").textContent=!L.length?many?`${Math.max(0,Math.round(solo))} min less than separate trips`:"Straight there and back":same?"One trip wins on both":S.mode===0?`Saves ${usd(cost(Z)-cost(A))} over the fastest trip`:S.mode===2?`Saves ${Math.round(A.mins)-Math.round(Z.mins)} min over the cheapest trip`:more<.005?"Also the cheapest trip":slow<1?"Also the fastest trip":`${Math.round(A.mins)-Math.round(plan.mins)} min quicker than the cheapest, for ${usd(more)} more`;
+  const solo=!L.length&&ROUTE.reduce((t,s)=>t+mins(home(),s)+mins(s,home())+stayMin(s),0)-plan.mins;$("why").textContent=!L.length?many?`${Math.max(0,Math.round(solo))} min less than separate trips`:"Straight there and back":RES.sure&&S.mode===1?"Picks a store that carries your bottle":same?"One trip wins on both":S.mode===0?`Saves ${usd(cost(Z)-cost(A))} over the fastest trip`:S.mode===2?`Saves ${Math.round(A.mins)-Math.round(Z.mins)} min over the cheapest trip`:more<.005?"Also the cheapest trip":slow<1?"Also the fastest trip":`${Math.round(A.mins)-Math.round(plan.mins)} min quicker than the cheapest, for ${usd(more)} more`;
   const LV=S.live&&S.live.k===rkey(ROUTE)?S.live:null;
   $("stops").innerHTML=plan.route.map((j,o)=>{
     const s=sites[j],mine=E.filter((e,x)=>RES.nd[x].includes(j)&&plan.route.find(z=>RES.nd[x].includes(z))===j);let reg=0,bulk=0,sum=0,loose=0;
-    const li=L.map((it,x)=>{if(plan.where[x]!==j)return"";const p=price(it,s.c,s),need=it.k*qty(it);sum+=RES.P[x][j];
+    const li=L.map((it,x)=>{if(plan.where[x]!==j)return"";if(it.l!=null&&S.out[bkey(it,s)])return`<p class="nope"><span>${esc(it.n)}</span><small>They didn't have it. It stays on your list.</small></p>`;const p=price(it,s.c,s),need=it.k*qty(it);sum+=RES.P[x][j];
       if(CLUB(s.c)&&!it.pack)loose=1;if(CLUB(s.c)&&it.pack){const buy=Math.ceil(need/it.pack-1e-9)*it.pack;reg+=buy*p.v*tax(it);if(buy>need+1e-9)bulk=1}else reg+=need*p.v*tax(it);
-      return`<label><input type="checkbox" id="g-${it.id}" data-got="${it.id}"${S.got[it.id]?" checked":""}><span>${esc(it.n)}<small>${esc(amount(it))}${it.t?", with tax":""}${p.est?`, about ${usd(p.lo*need*tax(it))} to ${usd(p.hi*need*tax(it))}`:""}</small></span><b>${p.est?"~":""}${usd(RES.P[x][j])}</b></label>`}).join("")+mine.map(e=>`<label><input type="checkbox" id="g-${e.id}" data-got="${e.id}"${S.got[e.id]?" checked":""}><span>${e.k==="xx"?"Your errand":KIND[e.k].d}</span></label>`).join("");
-    return`<article class="stop${LV&&LV.i===o?" now":""}" id="st-${o}" style="--c:${COL[s.c]};animation-delay:${o*70}ms"><i>${o+1}</i><header><span>${esc(s.n)}</span><small>${s.c===9?"":usd(sum)}</small></header><address>${esc(where(s))}</address>${(()=>{const h=hoursOf(s,D),at=plan.arr[o],left=h.c-Math.max(at,h.o)-stayMin(s);if(s.k==="xx")return`<p class="hrs">Arrive about ${clock(at)}.</p>`;return`<p class="hrs${h.sure&&left>=30?"":" warn"}">Arrive about ${clock(at)}. ${h.sure?left<30?`Closes at ${clock(h.c)}, so don't linger.`:at<h.o?`Opens at ${clock(h.o)}.`:`Open until ${clock(h.c)}.`:`${at<h.o&&s.c===7?`Can't open before ${clock(h.o)}. `:""}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.n+", "+(s.ad?s.ad+", ":"")+s.tn+", NY")}" target="_blank" rel="noopener">${s.c===9?"Check hours":"Hours not confirmed, check first"}</a>`}</p>`})()}${li}${loose?`<p class="note">${esc(s.n)} sells bigger packs, so you'll pay more at the register and take home more.</p>`:bulk?`<p class="note">Sold in bulk packs, so expect to pay about ${usd(reg)} here.</p>`:""}${s.c===7?`<p class="note">You must be 21, with ID.</p>`:""}${LV?"":s.c===9?mine.map(e=>`<button class="skip" data-erred="${e.id}">Change the place</button>`).join(""):`<button class="skip" data-skip="${SITES.indexOf(s)}">Don't send me here</button>`}</article>`}).join("");
+      return`<label><input type="checkbox" id="g-${it.id}" data-got="${it.id}"${S.got[it.id]?" checked":""}><span>${esc(it.n)}<small>${esc(amount(it))}${it.t?", with tax":""}${p.est?`, about ${usd(p.lo*need*tax(it))} to ${usd(p.hi*need*tax(it))}`:""}${it.l!=null&&known(it,s)?S.has[bkey(it,s)]?", bought here before":", listed on their site":""}</small></span><b>${p.est?"~":""}${usd(RES.P[x][j])}</b></label>`}).join("")+mine.map(e=>`<label><input type="checkbox" id="g-${e.id}" data-got="${e.id}"${S.got[e.id]?" checked":""}><span>${e.k==="xx"?"Your errand":KIND[e.k].d}</span></label>`).join("");
+    return`<article class="stop${LV&&LV.i===o?" now":""}" id="st-${o}" style="--c:${COL[s.c]};animation-delay:${o*70}ms"><i>${o+1}</i><header><span>${esc(s.n)}</span><small>${s.c===9?"":usd(sum)}</small></header><address>${esc(where(s))}</address>${(()=>{const h=hoursOf(s,D),at=plan.arr[o],left=h.c-Math.max(at,h.o)-stayMin(s);if(s.k==="xx")return`<p class="hrs">Arrive about ${clock(at)}.</p>`;return`<p class="hrs${h.sure&&left>=30?"":" warn"}">Arrive about ${clock(at)}. ${h.sure?left<30?`Closes at ${clock(h.c)}, so don't linger.`:at<h.o?`Opens at ${clock(h.o)}.`:`Open until ${clock(h.c)}.`:`${at<h.o&&s.c===7?`Can't open before ${clock(h.o)}. `:""}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.n+", "+(s.ad?s.ad+", ":"")+s.tn+", NY")}" target="_blank" rel="noopener">${s.c===9?"Check hours":"Hours not confirmed, check first"}</a>`}</p>`})()}${s.c===7?callNote(s,L.filter((it,x)=>plan.where[x]===j&&it.l!=null)):""}${li}${s.c===7&&L.some((it,x)=>plan.where[x]===j&&!S.out[bkey(it,s)])?`<button class="skip nh" data-nohave="${SITES.indexOf(s)}">They didn't have it</button>`:""}${loose?`<p class="note">${esc(s.n)} sells bigger packs, so you'll pay more at the register and take home more.</p>`:bulk?`<p class="note">Sold in bulk packs, so expect to pay about ${usd(reg)} here.</p>`:""}${s.c===7?`<p class="note">You must be 21, with ID.</p>`:""}${LV?"":s.c===9?mine.map(e=>`<button class="skip" data-erred="${e.id}">Change the place</button>`).join(""):`<button class="skip" data-skip="${SITES.indexOf(s)}">Don't send me here</button>`}</article>`}).join("");
   const k=JSON.stringify([ROUTE.map(s=>[s[0],s[1]]),home(),finish()]);
   if(k!==tkey){tkey=k;TM.grow=0;TM.route=[home(),...ROUTE,finish()];TM.pins=ROUTE.map((s,i)=>({0:s[0],1:s[1],length:2,big:1,txt:i+1,col:COL[s.c]}));TM.end=S.to?.at;TM.me=home();TM.acc=0;TM.fit([home(),...ROUTE,finish()])}
   TM.go();liveCard(LV);$("why").hidden=$("when").hidden=!!LV;$("opts").hidden=!!LV||!L.length;$("cmp").hidden=!L.length||!!E.length;
@@ -776,7 +858,9 @@ function versus(R,L){
 }
 let doneKey="";
 function finished(R){
-  const L=theList();if(!R?.plan||!L.length&&!R.E.length)return;const key=JSON.stringify([S.on,S.q,S.errs,new Date().toDateString()]);if(key===doneKey)return;doneKey=key;
+  let L=theList();if(!R?.plan||!L.length&&!R.E.length)return;const M=missedIn(R,L);LEFT=M.map(i=>i.id);
+  if(M.length){R=without(R,L,M);L=L.filter(i=>!M.includes(i));if(!L.length&&!R.E.length){tkey="";return say(`${short(LEFT[0])} is still on your list`)}}
+  const key=JSON.stringify([S.on,S.q,S.errs,new Date().toDateString()]);if(key===doneKey)return;doneKey=key;
   const v=L.length?versus(R,L):{saved:0,mins:R.plan.route.reduce((t,j)=>t+mins(home(),R.sites[j])+mins(R.sites[j],home())+stayMin(R.sites[j]),0)-R.plan.mins,solo:1},t={t:Date.now(),saved:Math.round(v.saved*100)/100,spent:Math.round(cost(R.plan)*100)/100,mins:Math.round(v.mins),n:L.length,e:R.E.length,at:[...new Set(R.plan.route.map(j=>R.sites[j].n))],vs:v.at,it:Object.fromEntries(L.map(i=>[i.id,qty(i)]))};S.trips.unshift(t);save();
   const y=S.name?", "+esc(S.name):"",win=t.saved>=.5;
   sheet(`<div class="cheer"><h2>Nice trip${y}!</h2><b>${win?usd(t.saved):t.mins>0?t.mins+" min":"Done"}</b><p>${win?`saved, compared with buying this list at ${esc(v.at)} in ${esc(v.tn)}.`:t.mins>0?v.solo?"saved, compared with going out for each errand separately.":`saved, compared with a trip to ${esc(v.at)} in ${esc(v.tn)}.`:v.solo?"That's one less thing to think about.":`This one cost about the same as ${esc(v.at)}, so there's nothing to add.`}</p></div><button class="go blue" id="newlist">Start a new list</button>${L.length?`<button class="go alt" data-rc>Snap my receipt</button>`:""}<button class="link" data-go="saved" data-shut2 style="width:100%">See what I've saved</button><button class="link" id="untrip" style="width:100%">Don't count this trip</button>`);
@@ -1069,7 +1153,7 @@ function hello(n){
 function hiHome(p){S.home={...p,n:"Home",k:"saved"};S.from={...S.home};S.met=true;hiMsg="";hiFound=null;tkey="";hello(1)}
 
 function drawMore(){
-  $("sname").value=S.name;$("skips").innerHTML=Object.entries(S.avoid).map(([k,n])=>`<div class="r"><span>${esc(n)}<small>${esc(k.split("|").slice(1).join(", "))}</small></span><button class="link" data-unskip="${esc(k)}">Allow</button></div>`).join("");$("skiph").hidden=!Object.keys(S.avoid).length;
+  $("sname").value=S.name;$("skips").innerHTML=Object.entries(S.avoid).map(([k,n])=>`<div class="r"><span>${esc(n)}<small>${esc(k.split("|").slice(1).join(", "))}</small></span><button class="link" data-unskip="${esc(k)}">Allow</button></div>`).join("");$("skiph").hidden=!Object.keys(S.avoid).length;drawOut();
   for(const k of["mpg","gas","stop","wait","look"])$(k).value=S[k];$("ph").textContent=S.home?S.home.addr||"Near "+town(S.home.at):"Add";$("pw").textContent=S.work?"Saved near "+town(S.work.at):"Add";
   $("stores").innerHTML=CH.map(j=>`<label class="r"><span>${ST[j]}<small>${DATA.S.filter(x=>x[0]===j).length} in Suffolk${CLUB(j)?", bulk packs, needs a membership":""}</small></span><input class="sw" type="checkbox" role="switch" id="use-${j}" data-use="${j}"${S.use[j]?" checked":""}></label>`).join("")+`<label class="r"><span>Guess more Trader Joe's prices<small>For basics it didn't list</small></span><input class="sw" type="checkbox" role="switch" id="est"${S.est?" checked":""}></label>`;
   $("plist").innerHTML=items().filter(i=>i.l==null).sort((a,b)=>a.n.localeCompare(b.n)).map(i=>`<button class="r" id="e-${i.id}" data-edit="${i.id}"><span>${esc(i.n)}</span><small>per ${i.u}</small></button>`).join("");
@@ -1098,7 +1182,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("a[data-live]")){S.live={k:rkey(ROUTE),i:S.live?.i||0,at:false,t:S.live?.t||+depart()};shut();track(true);draw();return}
   const b=e.target.closest("button");if(!b)return;const d=b.dataset,id=b.id;
   if(d.shut2!==undefined)shut();
-  if(errClick(d,id)||kitClick(d,id,b)||gasClick(d,id))return;
+  if(errClick(d,id)||kitClick(d,id,b)||openClick(d,id)||outClick(d)||gasClick(d,id))return;
   if(newClick(d,id)){if(d.go)go(d.go);return}
   if(id==="hnext"){if(hi===0)S.name=$("hname").value.trim();hiMsg="";hello(hi+1)}
   else if(id==="hback")hello(hi-1);else if(id==="hloc")locate();else if(id==="hpin"){end="home";pinMap()}
@@ -1112,7 +1196,8 @@ document.addEventListener("click",e=>{
   else if(d.unskip!==undefined){delete S.avoid[d.unskip];draw()}
   else if(id==="when"||id==="later")whenSheet();
   else if(d.at!==undefined){S.when=+d.at;tkey="";if($("sheet").open)shut();draw()}
-  else if(id==="newlist"){S.on={};S.q={};S.got={};S.errs=[];shut();go("list");draw()}
+  else if(d.clear!==undefined)clearTrip();
+  else if(id==="newlist"){const q=S.q;S.on={};S.q={};for(const i of LEFT){S.on[i]=1;if(q[i])S.q[i]=q[i]}S.got={};S.errs=[];shut();go("list");draw();if(LEFT.length)say(`${LEFT.map(short).join(" and ")} still on your list`);LEFT=[]}
   else if(id==="untrip"){S.trips.shift();doneKey="";shut();draw()}
   else if(d.untrip!==undefined){const w=S.trips;S.trips=w.filter(t=>t.t!=d.untrip);draw();say("Trip removed",()=>{S.trips=w;draw()})}
   else if(id==="resetup")hello(0);
@@ -1139,7 +1224,7 @@ document.addEventListener("click",e=>{
   else if(d.sub!==undefined)$("sec"+d.sub).scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"start"});
   else if(d.yr){YR+= +d.yr;draw()}
   else if(d.grp!==undefined){const up=b.closest(".shelf");grp=grp===+d.grp?-1:+d.grp;draw();if(up)scrollTo(0,$("groups").offsetTop-8);$("gr"+(grp<0?0:grp)).scrollIntoView({block:"nearest",inline:"center"})}
-  else if(d.t!==undefined){const it=items().find(i=>i.id==d.t);if(S.on[d.t])S.q[d.t]=Math.min(40,qty(it)+1);else S.on[d.t]=1;delete S.got[d.t];draw();fly(d.t)}
+  else if(d.t!==undefined){const it=items().find(i=>i.id==d.t);if(S.on[d.t])S.q[d.t]=Math.min(40,qty(it)+1);else if(!tryAdd(short2(it),()=>{S.on[d.t]=1},whyShut(openCheck()(it)==="ok")))return;delete S.got[d.t];draw();fly(d.t)}
   else if(d.less!==undefined){const it=items().find(i=>i.id==d.less),n=qty(it)-1;if(n<1){delete S.on[d.less];delete S.q[d.less]}else S.q[d.less]=n;draw()}
   else if(id==="addbtn")addSheet();else if(id==="cmp")cmpSheet();
   else if(d.edit!==undefined)editSheet(d.edit);else if(d.shut!==undefined)shut();
@@ -1149,7 +1234,8 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   if(t.id==="rcf"){if(t.files[0])scan(t.files[0]);return}
-  if(d.got!==undefined){t.checked?S.got[d.got]=1:delete S.got[d.got];save();
+  if(d.got!==undefined){t.checked?S.got[d.got]=1:delete S.got[d.got];
+    if(S.live&&BASE[d.got]?.l!=null){const s=ROUTE[+t.closest(".stop").id.slice(3)],k=s&&bkey(BASE_(d.got),s);if(k)t.checked?S.has[k]=Date.now():delete S.has[k]}save();
     if(t.checked&&[...t.closest(".stop").querySelectorAll("[data-got]")].every(x=>x.checked)){if(S.live)step();else if([...document.querySelectorAll("[data-got]")].every(x=>x.checked))finished(RES)}}
   else if(t.id==="sname"){S.name=t.value.trim();draw()}else if(t.id==="gwx"){$("gwm").value=t.value;gasOut()}else if(t.id==="susual"){S.usual=+t.value;draw()}
   else if(d.use!==undefined){S.use[d.use]=t.checked?1:0;draw()}
