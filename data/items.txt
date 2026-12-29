@@ -1,0 +1,316 @@
+# id|name|size|price|t  (t = taxed). Ids are saved on phones, so never reuse or change one. New items take the next id at the bottom of the count.
+@Produce
+#Fruit
+5
+19
+20
+40|Apples|3 lb bag|2.99
+41|Oranges|each|1.00
+42|Grapes|2 lb bag|7.98
+43|Blueberries|1 pint|6.99
+44|Raspberries|pack|4.99
+45|Avocados|each|1.00
+46|Pears|lb|1.99
+47|Limes|each|.40
+48|Kiwis|each|.75
+49|Cantaloupe|each|4.99
+50|Watermelon|each|6.99
+51|Blackberries|pack|2.50
+#Vegetables
+16
+17
+18
+52|Onions|3 lb bag|1.99
+53|Garlic|bulb|.65
+54|Carrots|1 lb bag|.99
+55|Celery|bunch|2.99
+56|Bell peppers|each|1.57
+57|Broccoli|lb|1.99
+58|Cucumbers|each|.69
+59|Green beans|lb|3.99
+60|Cabbage|lb|.79
+61|Cauliflower|head|3.99
+62|Mushrooms|8 oz|2.99
+63|Baby spinach|5 oz|3.99
+64|Eggplant|each|2.22
+65|Sweet potatoes|lb|1.99
+66|Corn on the cob|each|.75
+67|Scallions|bunch|1.25
+68|Ginger|4 oz piece|1.00
+69|Cilantro|bunch|.99
+70|Bok choy|lb|1.99
+71|Asparagus|lb|4.99
+72|Jalapeños|each|.12
+73|Brussels sprouts|lb|2.99
+@Meat
+#Chicken and turkey
+2
+10
+11
+76|Ground turkey|1 lb pack|7.49
+78|Deli turkey|8 oz|9.99
+77|Turkey bacon|12 oz|3.99
+#Beef
+3
+14
+15
+80|Hot dogs|15 oz|7.99
+#Pork
+13
+12
+74|Italian sausage|1 lb pack|4.99
+75|Breakfast sausage|1 lb pack|7.49
+79|Deli ham|9 oz|7.49
+81|Chorizo|7 oz|8.99
+#Seafood and tofu
+82|Shrimp|1 lb bag|9.99
+83|Salmon|lb|9.99
+84|Tofu|16 oz|2.50
+@Dairy
+#Milk, eggs and butter
+0
+1
+7
+#Cheese
+21
+23
+22
+24
+90|Shredded cheddar|8 oz|1.99
+91|Mexican cheese blend|8 oz|1.99
+92|Swiss cheese|sliced pack|3.49
+93|String cheese|12 oz|5.49
+#Yogurt and cream
+85|Yogurt|32 oz|4.49
+86|Greek yogurt|5.3 oz cup|1.99
+87|Sour cream|16 oz|3.49
+88|Cream cheese|8 oz|1.99
+89|Whipped cream|tub|2.50
+@Frozen
+#Vegetables and fruit
+94|Frozen broccoli|16 oz|2.99
+95|Frozen peas|12 oz|1.99
+96|Frozen spinach|box|2.99
+97|Mixed vegetables|16 oz|2.99
+98|Stir fry vegetables|16 oz|2.99
+99|Frozen strawberries|bag|3.99
+#Sides
+102|Pierogies|box|2.99
+103|Onion rings|bag|4.99
+104|Frozen plantains|bag|3.49
+#Breakfast
+100|Waffles|box|2.99
+101|French toast sticks|box|3.99
+#Treats
+25
+@Pantry
+#Bread and tortillas
+4
+105|Flour tortillas|17.5 oz|3.29
+106|Corn tortillas|25 oz|3.29
+107|Taco shells|6.9 oz|4.29
+108|Hot dog buns|8 count|4.19
+#Pasta, rice and beans
+28
+6
+29
+109|Penne|1 lb box|1.49
+110|Elbow macaroni|1 lb box|1.49
+111|Ramen|3 oz pack|.59
+112|Egg noodles|bag|2.99
+113|Brown rice|2 lb bag|1.99
+114|Basmati rice|2 lb bag|5.79
+115|Mac and cheese|box|.99
+116|Quinoa|box|4.49
+117|Lentils|bag|1.50
+118|Black beans|can|.99
+119|Kidney beans|can|.99
+120|Chickpeas|can|.99
+121|Refried beans|can|2.49
+#Cans and broth
+122|Crushed tomatoes|28 oz can|2.29
+123|Diced tomatoes|14.5 oz can|1.59
+124|Tomato paste|can|.99
+125|Chicken broth|32 oz|2.00
+126|Coconut milk|can|1.99
+127|Canned corn|can|1.25
+128|Canned tuna|5 oz can|1.49
+129|Canned chicken|12.5 oz can|3.99
+130|Tomato sauce|15 oz can|1.59
+131|Baked beans|28 oz can|2.79
+132|Beef broth|32 oz|2.00
+133|Stuffing mix|box|1.79
+134|Instant potatoes|box|1.39
+135|Gravy|jar|2.49
+136|Pineapple|can|2.49
+137|Applesauce|24 oz|2.79
+#Sauces and condiments
+138|Pasta sauce|24 oz|2.79
+139|Alfredo sauce|jar|3.99
+140|Pesto|jar|3.99
+141|Soy sauce|15 oz|3.49
+142|Teriyaki sauce|bottle|2.49
+143|Sesame oil|5 oz|4.39
+144|Hot sauce|bottle|3.19
+145|Salsa verde|jar|3.69
+146|Ketchup|20 oz|1.99
+147|Mustard|bottle|.99
+148|Mayonnaise|30 oz|4.99
+149|Barbecue sauce|bottle|2.49
+150|Ranch dressing|bottle|2.99
+151|Italian dressing|bottle|2.99
+152|Pickles|jar|3.49
+153|Olives|can|1.99
+#Baking and spices
+26
+27
+154|Olive oil|16.9 oz|6.99
+155|Vegetable oil|32 oz|3.49
+156|Breadcrumbs|box|1.79
+157|Panko|box|1.79
+158|Cooking spray|can|2.99
+159|Cornstarch|box|1.99
+160|Baking powder|can|2.49
+161|Baking soda|box|.99
+162|Powdered sugar|bag|2.99
+163|Condensed milk|can|2.99
+164|Brown sugar|bag|2.99
+165|Vanilla extract|bottle|5.99
+166|Chocolate chips|bag|3.99
+167|Honey|12 oz|3.99
+168|White vinegar|bottle|1.99
+169|Salt|canister|.99
+170|Black pepper|jar|3.49
+171|Garlic powder|jar|1.99
+172|Cinnamon|jar|1.99
+173|Cumin|2 oz|2.49
+174|Curry powder|6.25 oz|4.49
+175|Oregano|0.5 oz|2.49
+176|Fajita seasoning|packet|.89
+#Breakfast and spreads
+177|Toasted oat cereal|box|1.99
+178|Corn flakes|box|1.99
+179|Frosted flakes|box|1.99
+180|Granola|bag|3.99
+181|Oats|42 oz|5.99
+182|Pancake mix|32 oz|2.99
+183|Syrup|24 oz|2.79
+184|Peanut butter|16 oz|2.99
+185|Grape jelly|18 oz|2.99
+186|Strawberry jam|jar|3.99
+@Snacks
+#Salty
+30
+187|Pretzels|16 oz|3.50
+188|Crackers|10.3 oz|5.29
+189|Saltines|16 oz|5.29
+190|Popcorn kernels|bag|1.49
+191|Plantain chips|bag|3.19
+192|Rice cakes|bag|2.99
+#Sweet
+31
+193|Pudding cups|4 count|1.99
+194|Marshmallows|bag|1.49
+195|Cookie mix|pouch|3.79
+#Bars and fruit
+196|Granola bars|box|3.29
+197|Protein bars|box|4.79
+198|Raisins|box|3.29
+@Drinks
+#Water and soda
+199|Bottled water|24 pack|3.99|t
+200|Seltzer|1 liter|.79|t
+201|Coca-Cola|12 cans|11.99|t
+202|Soda|2 liter|2.50|t
+203|Tonic water|bottle|.79|t
+#Juice
+204|Orange juice|59 oz|5.79
+205|Apple juice|64 oz|2.99
+206|Cranberry juice|bottle|3.49|t
+207|Grape juice|bottle|3.99
+#Coffee, tea and beer
+8
+32
+208|Tea bags|box|3.99
+@Home
+#Paper and wraps
+209|Paper towels|6 rolls|6.99|t
+210|Toilet paper|12 rolls|16.99|t
+211|Paper plates|100 count|5.99|t
+212|Aluminum foil|roll|5.49|t
+213|Snack bags|50 count|2.29|t
+#Cleaning
+9
+214|Dish soap|19 oz|3.29|t
+215|Dishwasher pacs|14 count|4.99|t
+216|All-purpose cleaner|bottle|4.99|t
+217|Sponges|3 count|2.99|t
+@Liquor
+#Vodka
+33
+34
+218|Grey Goose|24.95
+219|Ketel One|22.95
+220|Absolut|19.95
+221|New Amsterdam|11.95
+222|Deep Eddy|14.95
+#Tequila
+37
+223|Patrón Silver|46.95
+224|Casamigos Blanco|34.95
+225|Don Julio Blanco|44.43
+226|Espolòn Blanco|27.95
+227|1800 Silver|24.95
+#Whiskey
+35
+228|Jameson|29.95
+229|Crown Royal|24.95
+230|Maker's Mark|27.95
+231|Bulleit Bourbon|27.95
+232|Buffalo Trace|28.95
+233|Woodford Reserve|34.95
+234|Jim Beam|19.95
+235|Fireball|13.95
+236|Johnnie Walker Black|34.95
+#Rum
+36
+237|Bacardi Superior|16.95
+238|Captain Morgan|14.95
+239|Malibu Coconut|17.95
+#Gin
+240|Tanqueray|24.95
+241|Hendrick's|34.95
+242|Bombay Sapphire|24.95
+243|Beefeater|19.95
+#Liqueur and cognac
+244|Hennessy VS|39.95
+245|Baileys|24.95
+246|Kahlúa|22.95
+247|Aperol|29.95
+248|Campari|34.95
+249|Cointreau|36.95
+250|Grand Marnier|36.95
+251|Disaronno|32.45
+252|Jägermeister|23.95
+253|St-Germain|33.95
+#Red wine
+39
+254|Josh Cabernet|=12.99
+255|Meiomi Pinot Noir|=17.99
+256|Apothic Red|=10.99
+257|19 Crimes Red Blend|=10.99
+258|Bogle Merlot|=9.99
+259|Decoy Cabernet|=21.99
+260|La Crema Pinot Noir|=17.99
+#White and rosé
+38
+261|Kendall-Jackson Chardonnay|=10.99
+262|Kim Crawford Sauvignon Blanc|=11.99
+263|Santa Margherita Pinot Grigio|=18.99
+264|Matua Sauvignon Blanc|=11.99
+265|Chateau Ste. Michelle Riesling|=9.99
+266|Stella Rosa|=12.99
+#Sparkling
+267|La Marca Prosecco|=15.99
+268|Veuve Clicquot|=57.99
+269|Bartenura Moscato|=14.99

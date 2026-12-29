@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roundabuy</title>
+<meta name="description" content="Finds the best grocery trip around Suffolk County: where to stop, what to buy at each store, and the order to drive.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Roundabuy"><meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400..900&display=swap">
+<style>
+/* styles */
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 32 32"><path d="M26.300 13.200A10.700 10.700 0 1 0 22 24.900" fill="none" stroke="var(--blue)" stroke-width="5.400" stroke-linecap="round"/><path d="M20.500 11.700l7.400 3.500 2.300-7.900z" fill="var(--blue)"/><circle cx="16" cy="16" r="3.600" fill="var(--ink)"/></symbol></svg>
+<main>
+<section id="v-list">
+  <div class="top"><span class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Roundabuy</span></div>
+  <button class="trip2" data-place="from"><span class="rail"><i></i></span><span><b id="fr"></b><b id="tos"></b></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="shutbar" hidden></div>
+  <h1 id="hi" hidden></h1>
+  <label class="find"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="q" type="search" placeholder="Search anything" autocomplete="off" aria-label="Search groceries and errands"></label>
+  <div id="errs"></div>
+  <div id="onlist" hidden><span id="onn"></span><button class="link" data-clear>Clear all</button></div>
+  <div id="low" hidden></div>
+  <div id="groups"></div>
+  <div id="shop"></div>
+  <button class="cart" id="plan"><span id="bag"></span><span>View trip</span><span id="ctot"></span></button>
+</section>
+
+<section id="v-near" hidden>
+  <div class="full" style="height:46vh"><canvas class="map" id="nmap" aria-label="Map of stores near you"></canvas><div class="over"><button class="where" data-place="from"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span id="nwhere"></span></button></div><button class="ic me" id="recenter" aria-label="Go to my spot"><svg class="i" viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z"/></svg></button></div>
+  <div class="sheet"><div class="seg" id="kinds"></div><div id="nlist"></div></div>
+</section>
+
+<section id="v-eat" hidden>
+  <div class="two" id="etabs" role="group" aria-label="Tonight, this week, or what I have"></div>
+  <div id="e-week"><h1 id="whead"></h1><p id="wsub"></p>
+  <div class="ctl"><span>Budget, with gas</span><span class="pm"><button data-wb="-1" aria-label="Lower budget">−</button><b id="wbud" style="width:56px"></b><button data-wb="1" aria-label="Higher budget">+</button></span></div>
+<div id="wlist" style="border-top:1px solid var(--line)"></div><button class="link" id="wnew" style="width:100%">Show me different dinners</button>
+  <div class="ctl"><span>People eating</span><span class="pm"><button data-pp="-1" aria-label="Fewer people">−</button><b id="wppl" style="width:56px"></b><button data-pp="1" aria-label="More people">+</button></span></div>
+  <div class="ctl"><span>Dinners</span><span class="pm"><button data-wd="-1" aria-label="Fewer dinners">−</button><b id="wn" style="width:56px"></b><button data-wd="1" aria-label="More dinners">+</button></span></div>
+  <p class="note">Assumes you have oil, salt and pepper.</p>
+  <button class="cart" id="wgo" style="justify-content:center">Shop for these</button></div>
+  <div id="e-kit" hidden><h1 id="khead"></h1><p id="ksub"></p><button class="nudge" id="kopen"><span></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="link" id="kbought" hidden></button>
+  <div class="seg" id="kcui" role="group" aria-label="Cuisine"></div><div id="klist"></div>
+  <div class="ctl" id="kpp"><span>People eating</span><span class="pm"><button data-pp="-1" aria-label="Fewer people">−</button><b id="kppl"></b><button data-pp="1" aria-label="More people">+</button></span></div></div>
+  <div id="e-now"><div class="seg" id="emode" style="margin:12px 0 0" role="group" aria-label="What matters most"></div><h1 id="verdict"></h1><p id="ewhy"></p>
+  <div class="duel" id="duel"></div><p id="reg" class="note" hidden></p>
+  <button class="link" id="alleat">See all takeout</button>
+  <div class="ctl"><span>People eating</span><span class="pm"><button data-pp="-1" aria-label="Fewer people">−</button><b id="ppl"></b><button data-pp="1" aria-label="More people">+</button></span></div>
+  <div class="ctl col"><div><label for="have">Time you have</label><span id="vhave"></span></div><input type="range" id="have" min="10" max="150" step="5"></div>
+  <div class="ctl col"><span>If you cook</span><div id="dishes"></div></div>
+  <label class="ctl">I already have the food<input class="sw" type="checkbox" role="switch" id="food"></label>
+  <button class="cart" id="edock" style="justify-content:center"></button></div>
+</section>
+
+<section id="v-trip" hidden>
+  <div class="full" style="height:42vh" id="tmapw"><canvas class="map" id="tmap" style="touch-action:pan-y" aria-label="Map of your trip"></canvas><div class="over"><button class="ic" data-go="list" aria-label="Back to your list"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="where" data-place="from"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span id="twhere"></span></button></div></div>
+  <div class="sheet"><div id="ok">
+    <div class="live" id="live" hidden></div>
+    <div class="sum"><div><h1 id="head"></h1><p id="facts"></p></div><div id="money"></div></div>
+    <button class="link when" id="when"><span></span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></button><p class="hrs warn" id="hol" hidden></p><button class="link" id="waitmsg" style="text-align:left;font-size:15px" hidden></button>
+    <span class="badge" id="why"></span>
+    <div class="opts" id="opts" role="group" aria-label="What matters most"></div>
+    <div id="stops"></div>
+    <button class="nudge" id="nudge"><span></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="two2"><button class="link" id="cmp">Compare stores</button><button class="link" data-clear>Clear this trip</button></div>
+    <div class="base"><button class="go blue" id="start"><svg class="i" viewBox="0 0 24 24"><path d="M20 4L4 11l7 2 2 7z"/></svg>Start trip</button></div></div>
+  <div id="none" hidden><h1 id="nohead"></h1><p id="nowhy" style="margin-top:8px"></p><button class="go blue" id="fix" style="margin-top:20px"></button><button class="link" id="later" style="width:100%" hidden>Pick another time</button><button class="link" data-clear id="clr0" style="width:100%">Clear this trip</button></div></div>
+</section>
+
+<section id="v-saved" hidden>
+  <h1 style="margin-top:14px;font-size:24px">Money saved this month</h1><div id="sbig"></div><p id="ssub"></p>
+  <button class="nudge" id="snext" data-go="trip" hidden><span></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="nudge" id="rcopen" style="margin-top:10px"><span></span><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><button class="link" id="sharep" hidden>Share my prices with a friend</button>
+  <div id="syear" hidden></div>
+  <label class="r" style="margin-top:18px;border-top:1px solid var(--line)"><span>Compared with<small>Where you usually shop</small></span><select id="susual"></select></label>
+  <div id="strips"></div>
+  <p class="note" style="margin-top:18px">Savings are estimates, based on Roundabuy's prices and gas. Takeout isn't counted. This lives only on this phone.</p>
+</section>
+
+<section id="v-more" hidden>
+  <h1 style="margin-top:14px">Settings</h1>
+  <h2>You</h2><label class="r">Name<input class="num" id="sname" style="width:58%;text-align:right;padding:0 14px" maxlength="24" placeholder="Add" autocomplete="given-name"></label><button class="r" data-save="home"><span>Home</span><small id="ph"></small></button><button class="r" data-save="work"><span>Work or school</span><small id="pw"></small></button>
+  <div class="r"><span id="lookl">Dark mode</span><div class="tri" id="look" role="group" aria-labelledby="lookl"><button data-look="light">Off</button><button data-look="dark">On</button><button data-look="auto" aria-label="Match my device">Auto</button></div></div>
+  <h2>Your car and stops</h2>
+  <label class="r">Miles per gallon<input class="num" id="mpg" type="number" inputmode="numeric" min="8" max="150"></label>
+  <label class="r">Gas price<input class="num" id="gas" type="number" inputmode="decimal" min="1" max="9" step="0.01"></label>
+  <label class="r">Minutes per store<input class="num" id="stop" type="number" inputmode="numeric" min="1" max="90"></label>
+  <label class="r">Minutes waiting for takeout<input class="num" id="wait" type="number" inputmode="numeric" min="1" max="90"></label>
+  <h2>Stores</h2><div id="stores"></div>
+  <div id="skiph"><h2>Places you skip</h2><div id="skips"></div></div>
+  <div id="outh"><h2>Bottles they didn't have</h2><div id="outs"></div></div>
+  <button class="link" id="resetup" style="margin-top:14px">Go through setup again</button>
+  <details><summary>Fix a price</summary><div id="plist"></div></details>
+  <details><summary>Where the numbers come from</summary><ul class="notes">
+    <li>Basics were checked on December 25, 2026, at stores around Centereach and Setauket, plus King Kullen's Bay Shore online shop. Roundabuy uses one price for every location of a chain, and prices don't update themselves.</li>
+    <li>Meat Farms prices come from its Instacart shop, and ShopRite's are its default online prices, so the shelf can differ.</li>
+    <li>Most of the 270 items start from one real price, posted by King Kullen's Bay Shore online shop on December 25, 2026. Every other store's price is estimated from it, using how expensive that store tends to be. We haven't tested those estimates against real shelves, so snap a receipt to replace them.</li>
+    <li>Wegmans and Costco prices are all estimates. They use Consumer Reports' comparison of each chain with Walmart. Wegmans opened in Lake Grove, and its spot on the map is close but not exact.</li>
+    <li>Costco and BJ's need a membership and sell bigger packs. Roundabuy never sends you there for something under $2, like one lime or one can.</li>
+    <li>For basics, prices marked ~ start from the government's average grocery prices for November 2026 (a Target price for mozzarella and Parmesan) and adjust for how expensive each store tends to be. In testing they missed by about 16% on average.</li>
+    <li>Shop checks opening hours before you add anything. If no store would be open in time, the item is dimmed, and tapping it offers a time that works. Some hours are cautious guesses, so a dimmed place could still be open.</li>
+    <li>We only know for sure what 5 of the 276 liquor stores carry, and only for 7 bottles. Everywhere else the trip says to call first. If a store didn't have your bottle, tap "They didn't have it" and Roundabuy won't send you there for it for 90 days. Buying one there marks it as confirmed on your phone.</li>
+    <li>Best mix picks a store that lists your bottle when it adds less than $3 and 10 minutes. The groceries added on December 25 were only confirmed at King Kullen, so another store may not carry one of them.</li>
+    <li>Five liquor stores post bottle prices online: Long Island Wine &amp; Spirit, Wines on Main, Domaine Franey, Ban Sum and Top Shelf. Every other liquor store shows an estimate, the middle of those prices. The other bottles use typical 2026 prices, mostly from Oregon's state list, raised about 5% to match Long Island. Wines use typical online and sale prices. Store prices can easily be a quarter higher or lower.</li>
+    <li>Walmart had no fresh meat or bananas in stock, so it's never picked for produce or meat.</li>
+    <li>Takeout prices are national averages for one combo meal. Long Island can cost more.</li>
+    <li>Cooking assumes, per person: burgers use 1/3 lb of beef, chicken and rice uses 0.4 lb of chicken, spaghetti uses 1/4 lb each of pasta and beef, and eggs and toast uses 3 eggs. Leftovers aren't counted as wasted.</li>
+    <li>Save money finds the lowest cost of groceries plus gas. Save time finds the fewest minutes, counting the stops. Best mix weighs both, and only takes a longer trip when it saves about $1 for every 4 extra minutes.</li>
+    <li>Sales tax of 8.75% is added to paper and cleaning supplies, water, soda, beer, liquor and takeout.</li>
+    <li>Drive times are estimates without traffic, typically within 3 minutes of a real route. Lines on the map show the order of stops, not the roads.</li>
+    <li>Grocery hours were collected on December 25, 2026, from Stop &amp; Shop, King Kullen, Meat Farms and Trader Joe's own sites, Wegmans, Costco and the StoreLocators directory, and they can change. Every store counts as closed on Christmas. On other holidays, check first.</li>
+    <li>Most liquor stores don't post hours anywhere we could confirm. For those, Roundabuy only rules out times when state law keeps liquor stores shut: midnight to 8 AM, Sundays before 10 AM and after 10 PM, and Christmas.</li>
+    <li>Errands use 305 places from OpenStreetMap, read December 25, 2026. Some may be missing, moved or closed. Most have no confirmed hours, so Roundabuy plans around typical ones and says to check. It compares up to four places for each errand, then finds the best order for everything together.</li>
+    <li>Dinners for the week tries every mix of 18 dinners and every set of nearby stores. It repeats mains as little as it can, then picks the cheapest. It prices whole packages, so leftovers are included. Portions are our own assumptions, shown when you tap a dinner.</li>
+    <li>What I have matches your kitchen with 75 meals we wrote ourselves, with short directions. Amounts are scaled from 4 people. Always cook meat to the temperature shown.</li>
+    <li>There's no free source of live gas prices, so Roundabuy doesn't show any. The gas check uses the prices you type, your miles per gallon, and straight-line distances turned into road miles.</li>
+    <li>Running low uses only your finished trips. It works out how fast you go through something, and needs at least two trips with it.</li>
+    <li>Price history is the Bureau of Labor Statistics national average, through November 2026, from FRED. In a test on past years, three-month forecasts got the direction right 53 of 53 times for strawberries and 9 of 9 for potatoes, whenever they called for a move over 4%. Twelve other foods weren't predictable enough, so they get no forecast.</li>
+    <li>Receipts are read on your phone with Tesseract, a free reader under the Apache 2.0 license. It makes mistakes, so check the prices before saving. A shared link holds only prices, stores and dates. Anyone with the link can read them.</li>
+    <li>Money saved compares each finished trip, gas included, with buying the same list at your usual store. An item that store doesn't carry counts as zero saved.</li>
+    <li>Your name, places, list and trips stay on this phone. If you type an address, it's sent to OpenStreetMap's search to find it on the map. A maps app gets your stops when you open one.</li>
+    <li>Store addresses: New York State open data. Fast food and errand places © OpenStreetMap contributors. Coastline: U.S. Census. Roads: Natural Earth. Store names belong to their owners, and none of them is connected to Roundabuy.</li></ul></details>
+
+</section>
+</main>
+<nav class="tabs" id="tabs"><button data-go="list" id="tb-list"><svg class="i" viewBox="0 0 24 24"><path d="M5 8h14l-1.200 11.500H6.200zM9 8V6.500a3 3 0 0 1 6 0V8"/></svg>Shop</button><button data-go="near" id="tb-near"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Near you</button><button data-go="eat" id="tb-eat"><svg class="i" viewBox="0 0 24 24"><path d="M7 3v7a2.500 2.500 0 0 0 5 0V3M9.500 12.500V21M17 21v-7h-2.500V7c0-2.500 1-4 2.500-4z"/></svg>Dinner</button><button data-go="saved" id="tb-saved"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M14.800 9.300c-.5-1-1.500-1.500-2.800-1.500-1.600 0-2.800.8-2.800 2.100 0 2.900 5.800 1.300 5.800 4.200 0 1.300-1.300 2.100-3 2.100-1.400 0-2.500-.6-3-1.600M12 6v12"/></svg>Saved</button><button data-go="more" id="tb-more"><span id="tbi"></span><span id="tbn"></span></button></nav>
+<div id="toast" role="status" hidden><span></span><button>Undo</button></div>
+<dialog id="sheet"></dialog>
+<dialog id="hello"></dialog>
+<dialog id="pin"><canvas class="map" id="pmap" aria-label="Move the map to choose a spot"></canvas><svg class="x" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 54C22 54 40 34 40 20a18 18 0 1 0-36 0c0 14 18 34 18 34z" fill="currentColor"/><circle cx="22" cy="20" r="7" fill="var(--card)"/></svg><div class="foot"><h2 id="pname"></h2><p>Drag and pinch the map to line up the pin.</p><button class="go blue" id="usepin">Use this spot</button><button class="link" id="nopin" style="width:100%">Cancel</button></div></dialog>
+<script>
+/* scripts */
+</script>
+<script>
+if ("serviceWorker" in navigator)
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
