@@ -1,0 +1,6 @@
+# Built or downloaded files, so GitHub's language bar shows the source code instead.
+index.html linguist-generated
+sw.js linguist-generated
+data/*.json linguist-generated
+tesseract* linguist-vendored
+worker.min.js linguist-vendored
